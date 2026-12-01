@@ -231,3 +231,27 @@ One entry per problem. Status: **open**, **fixed (build N)**, or
   conversation or its action history. Leaving it, starting another chat or
   closing the app discards it.
 - **Status:** built, ships in build 29.
+
+## P16 — "Remind me in 10 minutes" made a reminder 2 hours in the past (build 29)
+
+- **Owner saw (2026-12-01, cloud model GPT-6 Luna, temporary chat):** "remind
+  me in 10 minutes to drink water" created a reminder dated ~2 hours ago, and
+  the notification fired at once.
+- **Cause (from the code; the model's exact output was not seen):**
+  `SystemPromptBuilder` tells the model the current time in **UTC**
+  (`ISO8601DateFormatter` defaults to GMT, e.g. `2026-12-01T18:00:00Z`) and
+  names the time zone separately (`Europe/Athens`). For a relative time the
+  model must do arithmetic from that line; it took 18:00 as the local clock
+  reading, added 10 minutes and attached Athens' +02:00 → 16:10 UTC = 2 hours
+  ago. Absolute times ("tomorrow at 9") never touch "now", which is why the
+  barber/batteries/Serres tests were right. The open-tasks and calendar lists
+  in the prompt are also in UTC. On-device Metis Action is unaffected (it
+  formats in the phone's time zone).
+- **Second cause:** `createReminder` has no "must be in the future" check
+  (alarms and notifications have one), so a past date was accepted and fired
+  immediately instead of being sent back to the model to correct.
+- **Proposed fix (awaiting owner's go):** every time the model sees is local
+  with its offset (`2026-12-01T20:00:00+02:00`, plus weekday and clock time
+  in words); reject a reminder due more than a minute in the past so the model
+  retries; tests for both.
+- **Status:** proposed.
