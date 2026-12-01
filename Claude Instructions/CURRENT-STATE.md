@@ -4,13 +4,11 @@ Last updated 2026-12-01. Update this at the end of every session.
 
 ## Where things stand
 
-- **Build 31 BLOCKED on the owner (2026-12-01):** code ready, CI green
-  (`228bfcb`, P16 fix), but App Store Connect still answers HTTP 403 "a
-  required agreement is missing or has expired". Owner must accept it at
-  appstoreconnect.apple.com (Business / Agreements) or developer.apple.com/
-  account; then re-run TestFlight Deploy. Next after that: trip card plan
-  (ROADMAP) for the owner to approve.
-- **Build 29 is on the owner's phone** (Apple processed it late). Owner found P16 with it. Other build 29
+- **Latest on TestFlight: build 33** (VALID, 2026-12-01, head `4e648f7`):
+  P16 fix (reminder times in the person's time zone). Owner to test
+  "remind me in 10 minutes" with the cloud model. Apple agreement accepted.
+  Next: trip card plan (ROADMAP) for the owner to approve.
+- Build 29 (processed late by Apple). Owner found P16 with it. Other build 29
   checks (event card, keyboard, chat deletion, Approve) not reported yet.
   Build 29 has: P12 event ID fix + repair, P13 keyboard, P14 chat
   deletion, P15 temporary chat. Next big feature after it: the virtual

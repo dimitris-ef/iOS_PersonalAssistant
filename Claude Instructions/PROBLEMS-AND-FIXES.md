@@ -259,4 +259,4 @@ One entry per problem. Status: **open**, **fixed (build N)**, or
   reminder due more than a minute in the past (as alarms and notifications
   already were); the refusal goes back to the model, which can correct it.
   Tests: `ModelTimeTests`, `ToolRequestDecoderTests` (past / soon / undated).
-- **Status:** fixed, ships in build 31.
+- **Status:** fixed, shipped in build 33 (31/32 blocked by Apple agreement).

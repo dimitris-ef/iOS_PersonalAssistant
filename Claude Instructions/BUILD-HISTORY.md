@@ -18,6 +18,13 @@ Cancelled the same way at 17:56–18:11 UTC, and so was a Swift Tests re-run.
 No reason given by the API; the owner was asked to look at the run page and
 at GitHub → Settings → Billing (Actions minutes) in case macOS minutes ran out.
 
+## Build 33 — 2026-12-01 (head `4e648f7`, VALID)
+
+- Same app code as 31/32 (`228bfcb` + archive notes): P16 fix — times the
+  model sees are local with offset; past-dated reminders refused.
+- Agreement accepted by the owner; the App Store Connect check passed at
+  08:59 UTC and the build processed VALID.
+
 ## Build 31 — 2026-12-01 — reminder times in the person's time zone (blocked by Apple agreement)
 
 - P16: "remind me in 10 minutes" with the cloud model no longer lands two
