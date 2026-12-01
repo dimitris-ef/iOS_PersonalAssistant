@@ -28,10 +28,15 @@ public struct SystemPromptBuilder: Sendable {
             """
         )
 
+        let timeZone = context.profile.timeZone
         sections.append(
             """
             # Current time
-            \(Self.isoFormatter.string(from: context.now)) (time zone: \(context.profile.timeZoneIdentifier))
+            \(ModelTime.spoken(context.now, in: timeZone)) — \(ModelTime.iso(context.now, in: timeZone)) \
+            (time zone: \(context.profile.timeZoneIdentifier))
+            Every time in this brief is the person's local time. Write every date you \
+            send with the same UTC offset, and work out "in 10 minutes", "in an hour" \
+            and the like from the time above.
             """
         )
 
@@ -46,7 +51,7 @@ public struct SystemPromptBuilder: Sendable {
 
         if !context.outstandingTasks.isEmpty {
             let lines = context.outstandingTasks.map { task -> String in
-                let when = task.timing.anchorDate.map { " — \(Self.isoFormatter.string(from: $0))" } ?? ""
+                let when = task.timing.anchorDate.map { " — \(ModelTime.iso($0, in: timeZone))" } ?? ""
                 return "- [\(task.status.rawValue)] \(task.title)\(when) (id: \(task.id))"
             }
             sections.append("# Open tasks\n" + lines.joined(separator: "\n"))
@@ -66,7 +71,7 @@ public struct SystemPromptBuilder: Sendable {
             )
         } else if !context.upcomingEvents.isEmpty {
             let lines = context.upcomingEvents.map { event in
-                "- \(event.title) — \(Self.isoFormatter.string(from: event.start)) (id: \(event.id))"
+                "- \(event.title) — \(ModelTime.iso(event.start, in: timeZone)) (id: \(event.id))"
             }
             sections.append("# Upcoming calendar\n" + lines.joined(separator: "\n"))
         }
@@ -165,10 +170,4 @@ public struct SystemPromptBuilder: Sendable {
             )
         }
     }
-
-    static let isoFormatter: ISO8601DateFormatter = {
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime]
-        return formatter
-    }()
 }

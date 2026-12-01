@@ -700,7 +700,8 @@ public final class AssistantEngine: Sendable {
                     for: action,
                     result: result,
                     callID: callID,
-                    supportActions: 0
+                    supportActions: 0,
+                    timeZone: dateProvider.calendar.timeZone
                 ),
                 now: dateProvider.now
             )

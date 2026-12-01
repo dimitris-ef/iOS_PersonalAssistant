@@ -456,7 +456,10 @@ struct AgentRunner: Sendable {
                 if let callID = action.sourceCallID {
                     callSucceeded[callID] = false
                     outcome.toolResults.append(
-                        Self.toolResult(for: action, result: result, callID: callID, supportActions: 0)
+                        Self.toolResult(
+                            for: action, result: result, callID: callID, supportActions: 0,
+                            timeZone: dateProvider.calendar.timeZone
+                        )
                     )
                 }
                 continue
@@ -479,7 +482,10 @@ struct AgentRunner: Sendable {
                 callSucceeded[callID] = false
                 parentActed = false
                 outcome.toolResults.append(
-                    Self.toolResult(for: action, result: result, callID: callID, supportActions: 0)
+                    Self.toolResult(
+                        for: action, result: result, callID: callID, supportActions: 0,
+                        timeZone: dateProvider.calendar.timeZone
+                    )
                 )
                 continue
             }
@@ -539,7 +545,8 @@ struct AgentRunner: Sendable {
                         for: action,
                         result: result,
                         callID: callID,
-                        supportActions: supportCounts[callID] ?? 0
+                        supportActions: supportCounts[callID] ?? 0,
+                        timeZone: dateProvider.calendar.timeZone
                     )
                 )
             }
@@ -588,9 +595,10 @@ struct AgentRunner: Sendable {
         for action: AssistantAction,
         result: ToolResult,
         callID: ToolCallID,
-        supportActions: Int
+        supportActions: Int,
+        timeZone: TimeZone = .current
     ) -> AIToolResult {
-        var payload = payload(for: action.request)
+        var payload = payload(for: action.request, timeZone: timeZone)
         if supportActions > 0 {
             // So the model knows the reminders exist and does not schedule its
             // own on top of the ones the SupportPlanner just made.
@@ -626,10 +634,10 @@ struct AgentRunner: Sendable {
     /// Not the platform object. A serialized `EKEvent` in every continuation
     /// round is how a six-round turn ends up with a prompt the size of a novel,
     /// and none of it would tell the model anything the identifier does not.
-    static func payload(for request: ToolRequest) -> [String: String] {
+    static func payload(for request: ToolRequest, timeZone: TimeZone) -> [String: String] {
         switch request {
         case .createCalendarEvent(let input):
-            var values = ["title": input.title, "start": iso(input.start)]
+            var values = ["title": input.title, "start": iso(input.start, in: timeZone)]
             if let id = input.eventID { values["eventID"] = id.description }
             return values
         case .updateCalendarEvent(let input):
@@ -643,21 +651,21 @@ struct AgentRunner: Sendable {
         case .completeTask(let input):
             return ["taskID": input.taskID.description]
         case .createFollowUp(let input):
-            return ["taskID": input.taskID.description, "checkBackAt": iso(input.checkBackAt)]
+            return ["taskID": input.taskID.description, "checkBackAt": iso(input.checkBackAt, in: timeZone)]
         case .createReminder(let input):
             var values = ["title": input.title]
-            if let due = input.dueDate { values["dueDate"] = iso(due) }
+            if let due = input.dueDate { values["dueDate"] = iso(due, in: timeZone) }
             return values
         case .completeReminder(let input):
             return ["reminderID": input.reminderID.description]
         case .createAlarm(let input):
-            return ["label": input.label, "fireDate": iso(input.fireDate)]
+            return ["label": input.label, "fireDate": iso(input.fireDate, in: timeZone)]
         case .updateAlarm(let input):
             return ["alarmID": input.alarmID.description]
         case .cancelAlarm(let input):
             return ["alarmID": input.alarmID.description]
         case .scheduleNotification(let input):
-            return ["title": input.title, "fireDate": iso(input.fireDate)]
+            return ["title": input.title, "fireDate": iso(input.fireDate, in: timeZone)]
         case .storeMemory(let input):
             // The kind, never the content. A memory is the most personal thing
             // this app holds; the model wrote it and does not need it read back.
@@ -680,8 +688,8 @@ struct AgentRunner: Sendable {
         }
     }
 
-    private static func iso(_ date: Date) -> String {
-        SystemPromptBuilder.isoFormatter.string(from: date)
+    private static func iso(_ date: Date, in timeZone: TimeZone) -> String {
+        ModelTime.iso(date, in: timeZone)
     }
 
     // MARK: Aggregation

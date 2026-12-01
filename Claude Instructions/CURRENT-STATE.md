@@ -1,13 +1,15 @@
 # Current state
 
-Last updated 2026-11-19. Update this at the end of every session.
+Last updated 2026-12-01. Update this at the end of every session.
 
 ## Where things stand
 
-- **BLOCKED on the owner (2026-11-19): App Store Connect says a required
-  agreement is missing or expired (HTTP 403).** The owner must accept it
-  (developer.apple.com/account or App Store Connect → Business), then
-  re-run TestFlight Deploy. Builds 29/30 hold this code: P12 event ID fix + repair, P13 keyboard, P14 chat
+- **Build 31 in progress (2026-12-01):** P16 fix (reminder times in the
+  person's time zone). Next: trip card plan (ROADMAP) for the owner to approve.
+- **Build 29 is on the owner's phone** (Apple processed it after the agreement
+  block, see BUILD-HISTORY build 30). Owner found P16 with it. Other build 29
+  checks (event card, keyboard, chat deletion, Approve) not reported yet.
+  Build 29 has: P12 event ID fix + repair, P13 keyboard, P14 chat
   deletion, P15 temporary chat. Next big feature after it: the virtual
   profile (ROADMAP).
 - **Latest on TestFlight: build 28** (VALID, head `059e278`): cloud requests

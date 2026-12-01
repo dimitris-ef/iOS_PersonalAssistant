@@ -89,6 +89,41 @@ final class ToolRequestDecoderTests: XCTestCase {
         }
     }
 
+    /// P16: a past due date was accepted and the reminder fired at once.
+    func testRejectsRemindersDueInThePast() {
+        XCTAssertThrowsError(
+            try decoder.decode(
+                name: "createReminder",
+                arguments: .object([
+                    "title": .string("Drink water"),
+                    "dueDate": .string(isoString(-TimeSpan.hours(2) + TimeSpan.minutes(10))),
+                ])
+            )
+        ) { error in
+            guard case .failedValidation(let kind, _)? = error as? ToolDecodingError else {
+                return XCTFail("Expected failedValidation, got \(error)")
+            }
+            XCTAssertEqual(kind, .createReminder)
+        }
+    }
+
+    func testAcceptsRemindersDueSoonOrUndated() throws {
+        let soon = try decoder.decode(
+            name: "createReminder",
+            arguments: .object([
+                "title": .string("Drink water"),
+                "dueDate": .string(isoString(TimeSpan.minutes(10))),
+            ])
+        )
+        XCTAssertEqual(soon.kind, .createReminder)
+
+        let undated = try decoder.decode(
+            name: "createReminder",
+            arguments: .object(["title": .string("Buy batteries")])
+        )
+        XCTAssertEqual(undated.kind, .createReminder)
+    }
+
     func testBatchDecodingSeparatesAcceptedFromRejected() {
         let calls = [
             AIToolCallEnvelope(

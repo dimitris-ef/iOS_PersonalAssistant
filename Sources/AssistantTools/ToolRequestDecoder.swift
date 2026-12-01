@@ -175,6 +175,12 @@ public struct ToolRequestDecoder: Sendable {
 
         case .createReminder(let input):
             try requireNonEmpty(input.title, field: "title", kind: request.kind)
+            // P16: a reminder due in the past is delivered the moment it is
+            // saved. Refused here, the model is told why and can correct the
+            // date instead of the person getting an instant notification.
+            if let due = input.dueDate {
+                try requireFuture(due, field: "dueDate", kind: request.kind)
+            }
 
         case .createTask(let input):
             try requireNonEmpty(input.title, field: "title", kind: request.kind)

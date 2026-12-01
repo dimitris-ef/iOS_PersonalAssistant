@@ -250,8 +250,13 @@ One entry per problem. Status: **open**, **fixed (build N)**, or
 - **Second cause:** `createReminder` has no "must be in the future" check
   (alarms and notifications have one), so a past date was accepted and fired
   immediately instead of being sent back to the model to correct.
-- **Proposed fix (awaiting owner's go):** every time the model sees is local
-  with its offset (`2026-12-01T20:00:00+02:00`, plus weekday and clock time
-  in words); reject a reminder due more than a minute in the past so the model
-  retries; tests for both.
-- **Status:** proposed.
+- **Fix (owner said go 2026-12-01):** `ModelTime` writes every time a model
+  sees in the person's time zone with its offset — "now" as
+  `Tuesday 1 December 2026, 20:00 — 2026-12-01T20:00:00+02:00`, open tasks,
+  calendar, and the facts returned after each action (`AgentRunner.payload`).
+  The prompt also tells the model to answer with the same offset and to work
+  out relative times from that line. `ToolRequestDecoder` now refuses a
+  reminder due more than a minute in the past (as alarms and notifications
+  already were); the refusal goes back to the model, which can correct it.
+  Tests: `ModelTimeTests`, `ToolRequestDecoderTests` (past / soon / undated).
+- **Status:** fixed, ships in build 31.
