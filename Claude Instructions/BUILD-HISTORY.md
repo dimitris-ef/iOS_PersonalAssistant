@@ -18,12 +18,16 @@ Cancelled the same way at 17:56–18:11 UTC, and so was a Swift Tests re-run.
 No reason given by the API; the owner was asked to look at the run page and
 at GitHub → Settings → Billing (Actions minutes) in case macOS minutes ran out.
 
-## Build 31 — 2026-12-01 — reminder times in the person's time zone
+## Build 31 — 2026-12-01 — reminder times in the person's time zone (blocked by Apple agreement)
 
 - P16: "remind me in 10 minutes" with the cloud model no longer lands two
   hours in the past; past-dated reminders are refused and corrected.
-- Owner had build 29 on the phone by 2026-12-01 (temporary chat tested), so
-  Apple processed it once the agreement was accepted.
+- All CI lanes green on `228bfcb`.
+- **TestFlight run 31 blocked again, 2026-12-01 04:07 UTC: HTTP 403, "A
+  required agreement is missing or has expired."** The agreement is still
+  not accepted. Nothing uploaded; re-run after the owner accepts it.
+- Owner did have build 29 on the phone (temporary chat tested): Apple must
+  have processed it late, before the agreement lapsed.
 
 ## Build 30 — 2026-11-19 (head `eda88a6`, same app code as 29) — blocked by Apple agreement
 
