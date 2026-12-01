@@ -26,6 +26,10 @@ at GitHub → Settings → Billing (Actions minutes) in case macOS minutes ran o
 - **TestFlight run 31 blocked again, 2026-12-01 04:07 UTC: HTTP 403, "A
   required agreement is missing or has expired."** The agreement is still
   not accepted. Nothing uploaded; re-run after the owner accepts it.
+- Run 32 (07:56 UTC), right after the owner said "I just signed it": same
+  403. Either Apple needs time to register the signature, or another
+  agreement is still pending (developer.apple.com banner vs App Store Connect
+  → Business, which can list more than one). Owner asked to check both.
 - Owner did have build 29 on the phone (temporary chat tested): Apple must
   have processed it late, before the agreement lapsed.
 
