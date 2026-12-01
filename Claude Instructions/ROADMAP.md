@@ -70,10 +70,19 @@ controlling the phone from another device.
      with/without-tolls comparison), live re-check on the day; weather
      possibly via WeatherKit. Toll *prices* have no Apple source — open
      question for the owner.
-  Open questions for the owner (asked 2026-12-01): usually car? how early to
-  arrive? questions all at once or one or two at a time? location permission
-  OK? toll price needed, or is "has tolls / without tolls takes +X min"
-  enough?
+  **Owner's decisions (2026-12-01):**
+  - Personally travels by car, but the assistant must learn the person *and*
+    reason for itself: another country → assume a flight; an island → ferry
+    or flight; then let the owner correct it on the card.
+  - Questions: the *required* ones are asked first (in chat); then the
+    *optional* ones all at once, kept inside the card, where the person
+    answers as many as they like.
+  - Location: yes, with proper permission requests.
+  - Tolls: the price is wanted too, plus any other helpful information.
+    Apple Maps gives tolls yes/no but no price, and nothing for flights or
+    ferries → needs a web lookup through the cloud model, with the source
+    and date shown on the card.
+  Still open: how early to arrive (default).
   Already there to build on: events carry `travelDuration` and
   `preparationDuration`; reminder plans have preparation and leave stages; the
   profile has a default preparation time; memory stores facts.
