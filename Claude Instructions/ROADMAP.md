@@ -58,6 +58,22 @@ controlling the phone from another device.
   4. Smart departure — on the day, re-check travel time and move the "time to
      leave" reminder earlier when there is traffic, saying why.
   5. Ask instead of guessing when a place is unknown.
+  6. **Trip card** (owner, 2026-12-01). Every appointment you have to go to
+     gets a card: when, where (exact place), how (car / bus / walking),
+     how long the appointment lasts, getting-ready time, travel time with the
+     traffic expected at that hour, tolls on the route, and when to leave.
+     Owner's example: "tomorrow I have to go to another city at 11:30" — the
+     assistant gathers what it needs, asks questions to fill the gaps, and
+     plans backwards from 11:30 (get dressed → leave → arrive early).
+     Facts come from tools, never from the model's memory: Apple Maps
+     `MKDirections` (travel time for a planned departure, route `hasTolls`,
+     with/without-tolls comparison), live re-check on the day; weather
+     possibly via WeatherKit. Toll *prices* have no Apple source — open
+     question for the owner.
+  Open questions for the owner (asked 2026-12-01): usually car? how early to
+  arrive? questions all at once or one or two at a time? location permission
+  OK? toll price needed, or is "has tolls / without tolls takes +X min"
+  enough?
   Already there to build on: events carry `travelDuration` and
   `preparationDuration`; reminder plans have preparation and leave stages; the
   profile has a default preparation time; memory stores facts.
