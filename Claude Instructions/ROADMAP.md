@@ -82,7 +82,11 @@ controlling the phone from another device.
     Apple Maps gives tolls yes/no but no price, and nothing for flights or
     ferries → needs a web lookup through the cloud model, with the source
     and date shown on the card.
-  Still open: how early to arrive (default).
+  - How early to arrive is **the app's job to find out**, not a setup
+    question: start from a sensible default, learn from what actually
+    happens (location shows when the owner really arrived; late or early),
+    and ask inside a card only if it truly needs to. General rule from the
+    owner: personal preferences are learned by the app, not asked up front.
   Already there to build on: events carry `travelDuration` and
   `preparationDuration`; reminder plans have preparation and leave stages; the
   profile has a default preparation time; memory stores facts.
