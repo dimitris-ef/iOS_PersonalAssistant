@@ -109,8 +109,15 @@ controlling the phone from another device.
   "remind me" reminders go to Apple Reminders as a single alert and get none
   of this — they must be brought under the same ladder. Needs P17 (seeing
   and ticking reminders in the app) first: repeating until done requires a
-  way to say "done". Open question: should levels 3–4 ring during sleep /
-  quiet hours?
+  way to say "done".
+  **Owner's direction (2026-12-02):** no fixed rules like "quiet at night".
+  The app provides tools; the AI decides per situation, from what it knows
+  about the person. The dial is the person's preference the AI reads, not a
+  rulebook. There must be a mode that bypasses everything (silent switch,
+  Focus, sleep) — on iOS that is an AlarmKit alarm (Apple's Critical Alerts
+  entitlement is granted only for medical/safety apps). When something is
+  important, the AI asks the person ("Should this one wake you up if
+  needed?") rather than guessing.
 
 - **"Did you do it?" follow-through** (owner, 2026-11-04). Not only create a
   reminder, but afterwards ask whether the task was done, and whether on time.

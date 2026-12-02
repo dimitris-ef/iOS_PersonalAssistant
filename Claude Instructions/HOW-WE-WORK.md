@@ -70,3 +70,13 @@ not processed (build 29 "never appeared"). Only the owner can fix it: accept
 the agreement at developer.apple.com/account or in App Store Connect →
 Business. Then re-run the deploy. Do not retry before that — it fails the
 same way.
+
+## Product principle: tools + AI, not fixed behaviour (owner, 2026-12-02)
+
+"We give an app with tools and an AI to control them based on the user."
+Do not design fixed rules ("quiet at night", "always 15 minutes early") and
+do not ask the owner to pick them — the honest answer is "it depends", and
+the AI is what decides, per person and per situation, using tools and what
+it has learned. Ask the owner only real product decisions; behaviour that
+depends on the situation is the AI's job (and the AI may ask the user in the
+app when something is important).
