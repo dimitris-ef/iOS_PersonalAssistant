@@ -260,3 +260,24 @@ One entry per problem. Status: **open**, **fixed (build N)**, or
   already were); the refusal goes back to the model, which can correct it.
   Tests: `ModelTimeTests`, `ToolRequestDecoderTests` (past / soon / undated).
 - **Status:** fixed, shipped in build 33 (31/32 blocked by Apple agreement).
+  Confirmed on device 2026-12-02: "in 10 minutes", "in 2 hours" and
+  "tomorrow at 9" all correct.
+
+## P17 — Reminders the app creates are invisible inside the app (build 33)
+
+- **Owner saw (2026-12-02):** "Reminder added", and the reminder is in
+  Apple's Reminders app, but nowhere in MetisAI.
+- **Cause:** a reminder is written to Apple Reminders (`ToolExecutor`
+  `.createReminder` → `services.reminders.createReminder`) and never read
+  back. Today is built from app tasks + calendar events + reminder plans
+  (`AssistantCommandService.today()`); the Tasks tab lists app tasks only.
+  `ReminderService.reminders(includingCompleted:)` exists and works but no
+  screen calls it. (Reminder IDs are derived from the EventKit identifier,
+  so read-back IDs are stable — no P12-style mismatch.)
+- **Proposed fix (awaiting owner's go):** read open reminders and show them —
+  Today: today's and overdue reminders in the timeline / "What to do now";
+  Tasks tab: a Reminders section (all open, by due time, undated last);
+  tick = mark done in Apple Reminders; refresh on foreground and after each
+  action; "what's on today" includes them. Owner to decide: all reminders
+  on the phone, or only MetisAI's (recommended: all, MetisAI's marked).
+- **Status:** proposed.
