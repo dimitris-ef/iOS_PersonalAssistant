@@ -91,6 +91,30 @@ controlling the phone from another device.
   `preparationDuration`; reminder plans have preparation and leave stages; the
   profile has a default preparation time; memory stores facts.
 
+- **Claude as a cloud model + saved connections** (owner, 2026-12-02; to be
+  done BEFORE P17 and the dial, at the owner's request).
+  - The owner has Claude Max, which includes **$100/month of Claude API
+    credits** (support.claude.com article 17154008): claimed in claude.ai →
+    Settings → Billing → API credits → "Link organization" (after 7 days on
+    Max), then a normal API key from the Claude Console. Credits expire each
+    billing cycle (no rollover); when used up, requests stop until next month
+    unless the organization has paid credits/auto-reload; never charged to
+    the plan. Direct Messages API use from our app counts.
+  - Build: a native Anthropic Messages API adapter (`RemoteAPIAdapter`
+    already supports several services) — `POST https://api.anthropic.com/
+    v1/messages`, headers `x-api-key` + `anthropic-version`, native tool use
+    (`tool_use` / `tool_result` blocks), not an OpenAI-compatible shim.
+    Default model `claude-opus-5-5` (thinking always on, effort default
+    medium; forced tool_choice not allowed → `auto`; no temperature). Check
+    `stop_reason` incl. `refusal`. Prompt caching on the system prompt +
+    tools to stretch the credits. Later, Anthropic's server-side web search
+    tool can feed the trip card (tolls, ferries, flights).
+  - Saved connections: a list of named cloud setups (service, endpoint,
+    model, key — each key in the Keychain under its own entry), one active,
+    switch with a tap, edit, delete. Settings live in UserDefaults/Keychain
+    (`RemoteAIConfigurationStore`, `KeychainCredentialStore`) — no SwiftData
+    schema change.
+
 - **Persistence dial — "how annoying should I be?"** (owner, 2026-12-02).
   ADHD people need reminding until it is done, even when it gets annoying.
   One setting, four levels (proposed):
