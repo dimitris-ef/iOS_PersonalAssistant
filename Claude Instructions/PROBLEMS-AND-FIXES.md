@@ -278,6 +278,6 @@ One entry per problem. Status: **open**, **fixed (build N)**, or
   Today: today's and overdue reminders in the timeline / "What to do now";
   Tasks tab: a Reminders section (all open, by due time, undated last);
   tick = mark done in Apple Reminders; refresh on foreground and after each
-  action; "what's on today" includes them. Owner to decide: all reminders
-  on the phone, or only MetisAI's (recommended: all, MetisAI's marked).
-- **Status:** proposed.
+  action; "what's on today" includes them. Owner decided (2026-12-02): all
+  suggestions, all reminders on the phone, MetisAI's marked.
+- **Status:** approved in principle, waiting for "go".

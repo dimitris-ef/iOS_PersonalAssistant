@@ -91,6 +91,27 @@ controlling the phone from another device.
   `preparationDuration`; reminder plans have preparation and leave stages; the
   profile has a default preparation time; memory stores facts.
 
+- **Persistence dial — "how annoying should I be?"** (owner, 2026-12-02).
+  ADHD people need reminding until it is done, even when it gets annoying.
+  One setting, four levels (proposed):
+  1. Gentle — one notification.
+  2. Normal — notification, then one follow-up if not marked done.
+  3. Persistent — repeats every few minutes until marked done; breaks
+     through Focus (time-sensitive notifications).
+  4. Relentless — as 3, then becomes a real alarm (AlarmKit) that has to be
+     dismissed, and keeps coming back until done.
+  Plus a per-item override ("this one is important"). Per the owner's rule,
+  the app also learns: if reminders at the current level are often ignored,
+  it raises them for that kind of thing (and says so).
+  Groundwork already in code: `EscalationLevel` (gentle/standard/insistent/
+  alarm), `SupportPreferences.defaultEscalation`, follow-up and snooze
+  policies (escalate after N snoozes), `flexibleNudgesPerDay`. Gap: plain
+  "remind me" reminders go to Apple Reminders as a single alert and get none
+  of this — they must be brought under the same ladder. Needs P17 (seeing
+  and ticking reminders in the app) first: repeating until done requires a
+  way to say "done". Open question: should levels 3–4 ring during sleep /
+  quiet hours?
+
 - **"Did you do it?" follow-through** (owner, 2026-11-04). Not only create a
   reminder, but afterwards ask whether the task was done, and whether on time.
   Based on the answer, keep reminding with different notifications, or set an
